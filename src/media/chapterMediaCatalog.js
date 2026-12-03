@@ -13,6 +13,21 @@ export const CHAPTER_MEDIA = Object.freeze(Array.from({ length: 15 }, (_, index)
 }));
 
 const SCREEN_CHAPTERS = Object.freeze({
+  "chapter-one": 1,
+  "chapter-two": 2,
+  "chapter-three": 3,
+  "chapter-four": 4,
+  "chapter-five": 5,
+  "chapter-six": 6,
+  "chapter-seven": 7,
+  "chapter-eight": 8,
+  "chapter-nine": 9,
+  "chapter-ten": 10,
+  "chapter-eleven": 11,
+  "chapter-twelve": 12,
+  "chapter-thirteen": 13,
+  "chapter-fourteen": 14,
+  "chapter-fifteen": 15,
   lights: 5,
   expedition: 6,
   "qsl-story": 7,

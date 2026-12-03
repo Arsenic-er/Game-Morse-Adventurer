@@ -1,3 +1,4 @@
+import { lightsStoryCompletion } from "./lightsStoryProgress.js";
 import { expeditionSiteById } from "./expeditionCatalog.js";
 import { normalizeExpeditionSettlementProofs } from "./expeditionRun.js";
 import { personIdForOperator, stationIdentityForCallsign } from "./personIdentity.js";
@@ -18,7 +19,7 @@ import { verifiedNightOperationsCompletion } from "./nightOperationsCompletion.j
 import { normalizeFinalPromiseState } from "./finalPromiseRun.js";
 import { verifiedFinalPromiseCompletion } from "./finalPromiseSettlement.js";
 import { normalizeFirstPageState } from "./firstPageState.js";
-import { verifiedFirstPageCompletion } from "./firstPageSettlement.js";
+import { verifiedFirstPageCompletion, verifiedFirstPageRecord } from "./firstPageSettlement.js";
 import { normalizeOpenStationState } from "./openStationState.js";
 import { normalizeStoryContinuationState } from "./storyContinuationState.js";
 import { normalizeOperatorRelationships } from "../qso/operatorRelationships.js";
@@ -512,7 +513,7 @@ function logsForMission(save, active) {
   }
 }
 
-function verifiedExpeditionCompletion(save, active, logs) {
+export function verifiedExpeditionCompletion(save, active, logs) {
   const acceptedAt = Date.parse(own(active, "acceptedAt") ?? "");
   if (!Number.isFinite(acceptedAt)) return false;
   const baselineIds = own(active, "baselineExpeditionRunIds");
@@ -581,7 +582,7 @@ function confirmedChapterSevenSource(save) {
   ));
 }
 
-function verifiedQslStoryCompletion(save, active, logs) {
+export function verifiedQslStoryCompletion(save, active, logs) {
   const acceptedAt = Date.parse(own(active, "acceptedAt") ?? "");
   if (!Number.isFinite(acceptedAt)) return false;
   const baseline = new Set(Array.isArray(own(active, "baselineQslStoryRunIds"))
@@ -667,14 +668,7 @@ function evaluateObjective(definition, logs, save, active = null) {
       && usedRecovery(entry)) ? 1 : 0;
   }
   if (definition.objective === "lights-event") {
-    const best = save?.lightsEventState?.storyBest;
-    const gradeRank = { none: 0, base: 1, silver: 2, gold: 3 };
-    const acceptedAt = Date.parse(active?.acceptedAt ?? "");
-    const completedAt = Date.parse(best?.completedAt ?? "");
-    const baseline = new Set(active?.baselineLightsRunIds ?? []);
-    current = best?.runId && !baseline.has(String(best.runId))
-      && Number.isFinite(acceptedAt) && Number.isFinite(completedAt) && completedAt >= acceptedAt
-      && (gradeRank[best.grade] ?? 0) >= gradeRank.base ? 1 : 0;
+    current = lightsStoryCompletion(save?.lightsEventState, active?.acceptedAt, active?.baselineLightsRunIds) ? 1 : 0;
   }
   if (definition.objective === "hill-expedition") {
     current = verifiedExpeditionCompletion(save, active, logs) ? 1 : 0;
@@ -920,7 +914,7 @@ export function claimMission(save, missionId, claimedAt = new Date().toISOString
   if (definition.id === "story-15") {
     const current = normalizeStoryContinuationState(save?.storyContinuationState);
     const chapter15 = normalizeFirstPageState(current.chapter15);
-    const goal = chapter15.archive.at(-1)?.goal ?? null;
+    const goal = verifiedFirstPageRecord(save, state.activeMissions.find(mission => mission.id === "story-15"))?.goal ?? null;
     continuation = normalizeStoryContinuationState({
       ...current,
       chapter15: normalizeFirstPageState({ ...chapter15, taskTreeUnlocked: true }),

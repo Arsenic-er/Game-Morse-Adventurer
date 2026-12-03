@@ -1,4 +1,20 @@
+import {advanceChapterFifteenPresentation,chooseChapterFifteenGoal,sealChapterFifteenPresentation,chapterFifteenStoryModel,canContinueChapterFifteen} from "./game/chapterFifteenStory.js";
+import {advanceChapterFourteenPresentation,chapterFourteenStoryModel} from "./game/chapterFourteenStory.js";
+import {advanceChapterThirteenPresentation,chapterThirteenStoryModel} from "./game/chapterThirteenStory.js";
+import {advanceChapterTwelvePresentation,chapterTwelveStoryModel} from "./game/chapterTwelveStory.js";
+import {advanceChapterElevenPresentation,chapterElevenStoryModel} from "./game/chapterElevenStory.js";
+import {advanceChapterTenPresentation,chapterTenStoryModel} from "./game/chapterTenStory.js";
+import { advanceChapterNinePresentation, chapterNineStoryModel } from "./game/chapterNineStory.js";
+import { advanceChapterEightPresentation, chapterEightStoryModel } from "./game/chapterEightStory.js";
+import { advanceChapterSevenPresentation, chapterSevenStoryModel } from "./game/chapterSevenStory.js";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { advanceChapterOnePresentation, chapterOneStoryModel } from "./game/chapterOneStory.js";
+import { advanceChapterTwoPresentation, chapterTwoStoryModel } from "./game/chapterTwoStory.js";
+import { advanceChapterThreePresentation, chapterThreeStoryModel } from "./game/chapterThreeStory.js";
+import { advanceChapterFourPresentation, chapterFourStoryModel } from "./game/chapterFourStory.js";
+import { advanceChapterFivePresentation, chapterFiveStoryModel } from "./game/chapterFiveStory.js";
+import { advanceChapterSixPresentation, chapterSixStoryModel } from "./game/chapterSixStory.js";
+import { bootstrapChapterOneLocalReview } from "./game/chapterOneLocalReview.js";
 import {
   ArrowCounterClockwise, ArrowLeft, BookOpenText, Broadcast, Check, FloppyDisk, GearSix,
   GlobeHemisphereWest, GridFour, Lightning, MapTrifold, MusicNotes, Play,
@@ -73,7 +89,6 @@ import {
 } from "./qso/operatorRelationships.js";
 import { QSO_EXIT_RISKS, qsoExitRisk } from "./qso/qsoExitGuard.js";
 import { QsoLeaveConfirmModal } from "./screens/QsoLeaveConfirmModal.jsx";
-import { QsoResultModal } from "./screens/QsoResultModal.jsx";
 import { LANGUAGES, loadLanguagePreference, persistLanguagePreference } from "./i18n/languageRegistry.js";
 import { ChapterMediaStage } from "./media/ChapterMediaStage.jsx";
 import { chapterForScreen } from "./media/chapterMediaCatalog.js";
@@ -81,6 +96,8 @@ import {
   loadChapterMediaSettings, normalizeChapterMediaSettings, persistChapterMediaSettings,
 } from "./media/chapterMediaSettings.js";
 
+const QsoResultModal = lazy(() => import("./screens/QsoResultModal.jsx")
+  .then(({ QsoResultModal: component }) => ({ default: component })));
 const PracticeScreen = lazy(() => import("./practice/PracticeScreen.jsx")
   .then(({ PracticeScreen: component }) => ({ default: component })));
 const HomeScreen = lazy(() => import("./screens/HomeScreen.jsx")
@@ -105,6 +122,41 @@ const NightOperationsScreen = lazy(() => import("./screens/NightOperationsScreen
   .then(({ NightOperationsScreen: component }) => ({ default: component })));
 const FinalPromiseScreen = lazy(() => import("./screens/FinalPromiseScreen.jsx")
   .then(({ FinalPromiseScreen: component }) => ({ default: component })));
+const ChapterSevenStoryScreen = lazy(() => import("./screens/ChapterSevenStoryScreen.jsx")
+  .then(({ ChapterSevenStoryScreen: component }) => ({ default: component })));
+const ChapterEightStoryScreen = lazy(() => import("./screens/ChapterEightStoryScreen.jsx")
+  .then(({ ChapterEightStoryScreen: component }) => ({ default: component })));
+const ChapterNineStoryScreen = lazy(() => import("./screens/ChapterNineStoryScreen.jsx")
+  .then(({ ChapterNineStoryScreen: component }) => ({ default: component })));
+const ChapterTwelveStoryScreen = lazy(() => import("./screens/ChapterTwelveStoryScreen.jsx")
+  .then(({ ChapterTwelveStoryScreen: component }) => ({ default: component })));
+const ChapterThirteenStoryScreen = lazy(() => import("./screens/ChapterThirteenStoryScreen.jsx")
+  .then(({ ChapterThirteenStoryScreen: component }) => ({ default: component })));
+const ChapterFifteenStoryScreen = lazy(() => import("./screens/ChapterFifteenStoryScreen.jsx").then(({ChapterFifteenStoryScreen: component}) => ({default:component})));
+const ChapterFourteenStoryScreen = lazy(() => import("./screens/ChapterFourteenStoryScreen.jsx")
+  .then(({ ChapterFourteenStoryScreen: component }) => ({ default: component })));
+const ChapterElevenStoryScreen = lazy(() => import("./screens/ChapterElevenStoryScreen.jsx")
+  .then(({ ChapterElevenStoryScreen: component }) => ({ default: component })));
+const ChapterTenStoryScreen = lazy(() => import("./screens/ChapterTenStoryScreen.jsx")
+  .then(({ ChapterTenStoryScreen: component }) => ({ default: component })));
+const ChapterSixStoryScreen = lazy(() => import("./screens/ChapterSixStoryScreen.jsx")
+  .then(({ ChapterSixStoryScreen: component }) => ({ default: component })));
+const ChapterFiveStoryScreen = lazy(() => import("./screens/ChapterFiveStoryScreen.jsx")
+  .then(({ ChapterFiveStoryScreen: component }) => ({ default: component })));
+const ChapterFourStoryScreen = lazy(() => import("./screens/ChapterFourStoryScreen.jsx")
+  .then(({ ChapterFourStoryScreen: component }) => ({ default: component })));
+const ChapterThreeStoryScreen = lazy(() => import("./screens/ChapterThreeStoryScreen.jsx")
+  .then(({ ChapterThreeStoryScreen: component }) => ({ default: component })));
+const ChapterTwoStoryScreen = lazy(() => import("./screens/ChapterTwoStoryScreen.jsx")
+  .then(({ ChapterTwoStoryScreen: component }) => ({ default: component })));
+const ChapterOneStoryScreen = lazy(() => import("./screens/ChapterOneStoryScreen.jsx")
+  .then(({ ChapterOneStoryScreen: component }) => ({ default: component })));
+const ChapterOneLocalMenu = lazy(() => import("./screens/ChapterOneLocalMenu.jsx")
+  .then(({ ChapterOneLocalMenu: component }) => ({ default: component })));
+const ChapterOneReviewScreen = lazy(() => import("./screens/ChapterOneReviewScreen.jsx")
+  .then(({ ChapterOneReviewScreen: component }) => ({ default: component })));
+const ReviewIncomingCaption = lazy(() => import("./components/ReviewIncomingCaption.jsx")
+  .then(({ ReviewIncomingCaption: component }) => ({ default: component })));
 const SaveSelectScreen = lazy(() => import("./screens/SaveSelectScreen.jsx")
   .then(({ SaveSelectScreen: component }) => ({ default: component })));
 const StationManualModal = lazy(() => import("./screens/StationManualModal.jsx")
@@ -534,7 +586,7 @@ function MapModal({ language, mapMode, setMapMode, propagationMap, onClose }) {
   );
 }
 
-function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, onSettings, onBack, inputBlocked = false }) {
+function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, onSettings, onBack, onContinueStory, inputBlocked = false, reviewAssist = false }) {
   const t = COPY[language];
   const flow = STATION_FLOW_COPY[language] ?? STATION_FLOW_COPY.en;
   const optionalFlow = OPTIONAL_EXCHANGE_COPY[language] ?? OPTIONAL_EXCHANGE_COPY.en;
@@ -566,9 +618,13 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   const [clock, setClock] = useState(() => new Date());
   const [selectedLogId, setSelectedLogId] = useState(null);
   const [qsoMetrics, setQsoMetrics] = useState({ samples: 0, wpm: 0, accuracy: 0, rhythm: 0 });
-  const [qsoSerial, setQsoSerial] = useState(0);
+  // Returning from a story must not restart the same CQ selection sequence.
+  const [qsoSerial, setQsoSerial] = useState(() => save.qsoRecords?.total ?? 0);
   const [npcPlaybackRetry, setNpcPlaybackRetry] = useState(0);
   const [npcPlaybackRecovering, setNpcPlaybackRecovering] = useState(false);
+  const [reviewIncoming, setReviewIncoming] = useState("");
+  const [reviewCaptionExpanded, setReviewCaptionExpanded] = useState(true);
+  const reviewCaptionExpandedRef = useRef(true);
   const [exitRequest, setExitRequest] = useState(null);
   const [windowActive, setWindowActive] = useState(() => (
     document.visibilityState !== "hidden" && document.hasFocus()
@@ -577,7 +633,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   const propagationKey = `${clock.getUTCFullYear()}-${clock.getUTCMonth()}-${clock.getUTCDate()}-${clock.getUTCHours()}-${Math.floor(clock.getUTCMinutes() / 10)}`;
   const propagationMap = useMemo(() => generatePropagationMap({ playerLocation, utc: clock }), [playerLocation, propagationKey]);
   const missionTargetCallsign = targetCallsignForActiveMission(save);
-  const initialNpc = useMemo(() => selectNpcForQso(propagationMap, { playerEquipmentBonus, seed: `${propagationKey}:0` }), [playerEquipmentBonus, propagationMap, propagationKey]);
+  const initialNpc = useMemo(() => selectNpcForQso(propagationMap, { playerEquipmentBonus, seed: `${propagationKey}:${qsoSerial}` }), [playerEquipmentBonus, propagationMap, propagationKey, qsoSerial]);
   const [qso, setQso] = useState(() => createQso({
     npc: initialNpc,
     playerCallsign: save.callsign,
@@ -704,7 +760,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
       : undefined;
     const responder = selectNpcListenerForCq(propagationMap, {
       playerEquipmentBonus,
-      stations: qso.pendingResponder ? [qso.pendingResponder] : (qaStations ?? missionStations),
+      stations: qso.pendingResponder ? [qso.pendingResponder] : (missionStations ?? qaStations),
       seed,
       rfEnabled: antennaReady,
     });
@@ -742,6 +798,12 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
     const qaPlaybackDelay = qso.npcReplyDisposition === "query" ? 1600 : 60;
     qsoPlaybackLifecycle.requestPlayback(window.cwgameSystem?.qaCapture ? qaPlaybackDelay : 350, async () => {
       const forcedQaFailure = window.cwgameSystem?.consumeQaIncomingFailure?.(activePhase) ?? false;
+      // Capture only the message entering RX playback. No future response or
+      // expected player answer is exposed, and the normal game never enables this.
+      if (reviewAssist && !forcedQaFailure) {
+        setReviewIncoming(qso.npcMessage);
+        if (reviewCaptionExpandedRef.current) setQso(current => markQsoAssisted(current));
+      }
       const played = forcedQaFailure ? false : window.cwgameSystem?.qaCapture
         ? true
         : await cw.playIncoming(qso.npcMessage, qso.replyWpm ?? qso.npc.wpm, npcChannel);
@@ -768,7 +830,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   }, [
     antennaReady, briefingOpen, cw.clearInput, cw.playIncoming, exitRequest, inputBlocked, npcChannel, powered,
     npcPlaybackRetry, qso.npc.wpm, qso.npcMessage, qso.npcReplyDisposition, qso.phase, qso.replyWpm,
-    qsoPlaybackLifecycle, windowActive,
+    qsoPlaybackLifecycle, windowActive, reviewAssist,
   ]);
 
   keyInputStateRef.current = {
@@ -963,6 +1025,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
 
   function startNewQso() {
     if (qso.phase === QSO_PHASES.QSO_COMPLETE && !saved) return;
+    setReviewIncoming("");
     const nextSerial = qsoSerial + 1;
     const nextNpc = selectNpcForQso(propagationMap, { playerEquipmentBonus, seed: `${propagationKey}:${nextSerial}` });
     setQsoSerial(nextSerial);
@@ -1001,6 +1064,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
 
   function saveOrRestart() {
     if (qso.phase === QSO_PHASES.QSO_FAILED) {
+      setReviewIncoming("");
       setQso(restartQso(qso));
       setQsoMetrics({ samples: 0, wpm: 0, accuracy: 0, rhythm: 0 });
       setResultDismissed(false);
@@ -1113,6 +1177,14 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
     settledEntry: pendingSettlement.settledEntry,
   } : null);
   const displayedResultEntry = resultMeta?.settledEntry ?? resultEntry;
+  const fifteenthStoryModel = saved ? chapterFifteenStoryModel(save) : null;
+  const fourthStoryModel = saved ? chapterFourStoryModel(save) : null;
+  const thirdStoryModel = saved && !fourthStoryModel?.playable ? chapterThreeStoryModel(save) : null;
+  const secondStoryModel = saved && !fourthStoryModel?.playable && !thirdStoryModel?.playable ? chapterTwoStoryModel(save) : null;
+  const storyChapter = fifteenthStoryModel?.playable ? 15 : fourthStoryModel?.playable ? 4 : thirdStoryModel?.playable ? 3 : secondStoryModel?.playable ? 2 : 1;
+  const storyModel = saved ? (storyChapter === 15 ? fifteenthStoryModel : storyChapter === 4 ? fourthStoryModel : storyChapter === 3 ? thirdStoryModel : storyChapter === 2 ? secondStoryModel : chapterOneStoryModel(save)) : null;
+  const storyHasResult = storyChapter === 15 ? canContinueChapterFifteen(save, displayedResultEntry?.id) : storyChapter === 3 ? storyModel?.matchingQsoIds.includes(displayedResultEntry?.id) : storyModel?.candidate?.id === displayedResultEntry?.id;
+  const continueStory = storyModel?.playable && storyHasResult && onContinueStory ? () => onContinueStory(storyChapter) : null;
   const liveContactRevealed = qso.contactRevealed === true;
   const blindContact = !selectedLog && qso.hasContact && !liveContactRevealed;
   const contactVisible = Boolean(selectedLog || liveContactRevealed);
@@ -1172,6 +1244,15 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
       data-channel-decision-linked={npcChannel.decisionLinked}
       style={{ "--room": `url(${location.scene})` }}
     >
+      {reviewAssist && <Suspense fallback={null}><ReviewIncomingCaption language={language} text={reviewIncoming}
+        expanded={reviewCaptionExpanded} assisted={Boolean(reviewIncoming && qso.visualAssistUsed)}
+        status={npcPlaybackRecovering || !powered || inputBlocked || !windowActive || briefingOpen || exitRequest ? "paused" : cw.isPlaying && qsoNeedsNpcPlayback(qso) ? "receiving" : "received"}
+        onToggle={() => {
+          const expanded = !reviewCaptionExpandedRef.current;
+          reviewCaptionExpandedRef.current = expanded;
+          setReviewCaptionExpanded(expanded);
+          if (expanded && reviewIncoming) setQso(current => markQsoAssisted(current));
+        }} /></Suspense>}
       <header className="station-topbar">
         <div className="clock-group"><span>UTC <b>{utc}</b></span><i /><span>LOCAL <b>{local}</b></span></div>
         <div className="station-name"><Radio size={18} weight="fill" /> {save.callsign} · {t.station} · {t.money} {money}</div>
@@ -1235,6 +1316,8 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
       {!mapOpen && !briefingOpen && !resultDismissed && qso.phase === QSO_PHASES.QSO_FAILED && <QsoResultModal language={language} failed onRestart={saveOrRestart} />}
       {!mapOpen && !briefingOpen && !resultDismissed && qso.phase === QSO_PHASES.QSO_COMPLETE && <QsoResultModal
         language={language} entry={displayedResultEntry} moneyAwarded={resultMeta?.moneyAwarded ?? 0} saved={saved}
+        storyChapter={storyChapter}
+        onContinueStory={continueStory}
         rewardBreakdown={resultMeta?.rewardBreakdown ?? null}
         technologyPointsAwarded={resultMeta?.technologyPointsAwarded ?? 0}
         completedResearchProjects={resultMeta?.completedResearchProjects ?? []}
@@ -1253,22 +1336,35 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   );
 }
 
+function initialScreenFromUrl() {
+  try {
+    return new URLSearchParams(window.location.search).get("review") === "chapter-1"
+      ? "chapter-one-review"
+      : "start";
+  } catch {
+    return "start";
+  }
+}
+
 export function App() {
+  const [localReviewBoot] = useState(() => (
+    typeof window !== "undefined" && window.cwgameSystem?.chapterOneLocalReview === true ? bootstrapChapterOneLocalReview() : null
+  ));
   const [language, setLanguage] = useState(loadLanguagePreference);
   const [keyType, setKeyType] = useState("manual");
   const [automaticKeyWpm, setAutomaticKeyWpm] = useState(DEFAULT_AUTOMATIC_KEY_WPM);
   const [qsoGuidance, setQsoGuidance] = useState("full");
   const [mediaSettings, setMediaSettings] = useState(loadChapterMediaSettings);
-  const [screen, setScreen] = useState("start");
+  const [screen, setScreen] = useState(() => localReviewBoot?.screen ?? initialScreenFromUrl());
   const [practiceReturnScreen, setPracticeReturnScreen] = useState("start");
   const [lightsMode, setLightsMode] = useState("story");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [activityRisk, setActivityRisk] = useState("none");
   const [manualOpen, setManualOpen] = useState(false);
   const [achievementQueue, setAchievementQueue] = useState([]);
-  const [saves, setSaves] = useState(() => loadSaves());
+  const [saves, setSaves] = useState(() => localReviewBoot?.saves ?? loadSaves());
   const savesRef = useRef(saves);
-  const [activeSaveId, setActiveSaveId] = useState(() => loadActiveSaveId());
+  const [activeSaveId, setActiveSaveId] = useState(() => localReviewBoot?.activeSaveId ?? loadActiveSaveId());
   const activeSave = saves.find((save) => save.id === activeSaveId) ?? null;
   useEffect(() => {
     document.documentElement.lang = language;
@@ -1770,7 +1866,7 @@ export function App() {
     setAutomaticKeyWpm(nextWpm);
     setQsoGuidance(normalizeQsoGuidance(next.qsoGuidance));
     setMediaSettings(normalizeChapterMediaSettings(next.mediaSettings));
-    if (activeSave && ["home", "station", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen)) {
+    if (activeSave && ["home", "station", "chapter-one", "chapter-two", "chapter-three", "chapter-four", "chapter-five", "chapter-six", "chapter-seven", "chapter-eight", "chapter-nine", "chapter-ten", "chapter-eleven", "chapter-twelve", "chapter-thirteen", "chapter-fourteen", "chapter-fifteen", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen)) {
       updateActiveSave({ keyType: next.keyType, automaticKeyWpm: nextWpm, qsoGuidance: normalizeQsoGuidance(next.qsoGuidance) });
     }
   }
@@ -1796,14 +1892,648 @@ export function App() {
   }
 
   function enterLights(mode) {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if ((!mode || mode === "story") && chapterFiveStoryModel(current).status !== "claimed") return enterChapterFive();
     setLightsMode(["story", "annual", "practice"].includes(mode) ? mode : "story");
     setScreen("lights");
   }
 
+  function leaveChapterOneReview() {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("review");
+      url.searchParams.delete("beat");
+      window.history.replaceState({}, "", url);
+    } catch {
+      // The review still returns to the title when history APIs are unavailable.
+    }
+    setScreen("start");
+  }
+
+  function enterChapterOne() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterOneStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-01");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-one");
+  }
+
+  function advanceChapterOne(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterOnePresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterOne() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterOneStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-01");
+  }
+
+  function enterChapterTwo() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterTwoStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-02");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-two");
+  }
+
+  function advanceChapterTwo(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterTwoPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterTwo() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterTwoStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-02");
+  }
+
+  function enterChapterThree() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterThreeStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-03");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-three");
+  }
+
+  function advanceChapterThree(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterThreePresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterThree() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterThreeStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-03");
+  }
+
+  function enterChapterFour() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterFourStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-04");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-four");
+  }
+
+  function advanceChapterFour(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterFourPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterFour() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterFourStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-04");
+  }
+
+  function enterChapterFive() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterFiveStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-05");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-five");
+  }
+
+  function advanceChapterFive(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterFivePresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterFive() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterFiveStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-05");
+  }
+
+  function startChapterFiveActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterFiveStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.candidate) return;
+    setLightsMode("story");
+    setScreen("lights");
+  }
+
+  function enterChapterSix() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterSixStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-06");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-six");
+  }
+
+  function advanceChapterSix(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterSixPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterSix() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterSixStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-06");
+  }
+
+  function startChapterSixActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterSixStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.candidate) return;
+    setScreen("expedition");
+  }
+
+  function enterChapterSeven() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterSevenStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-07");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-seven");
+  }
+
+  function advanceChapterSeven(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterSevenPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterSeven() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterSevenStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-07");
+  }
+
+  function startChapterSevenActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterSevenStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.candidate) return;
+    setScreen("qsl-story");
+  }
+
+  function enterChapterEight() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterEightStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-08");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-eight");
+  }
+
+  function advanceChapterEight(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterEightPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterEight() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterEightStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-08");
+  }
+
+  function startChapterEightActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterEightStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.candidate) return;
+    setScreen("service-net");
+  }
+
+  function enterChapterNine() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterNineStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-09");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-nine");
+  }
+
+  function advanceChapterNine(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterNinePresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterNine() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterNineStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-09");
+  }
+
+  function startChapterNineActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterNineStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.candidate) return;
+    setScreen("coordinate-relay");
+  }
+
+  function enterChapterFifteen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterFifteenStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-15");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-fifteen");
+  }
+
+  function advanceChapterFifteen(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterFifteenPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterFifteen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterFifteenStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.record) return;
+    // Old saves may have sealed the page before presentation bookmarks existed.
+    advanceChapterFifteen("log");
+    claimMissionForActiveSave("story-15");
+  }
+
+  function startChapterFifteenActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterFifteenStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.record || model.candidate) return;
+    setScreen("station");
+  }
+
+  function chooseChapterFifteen(goal) {
+    commitSaves(current => current.map(save => save.id === activeSaveId ? chooseChapterFifteenGoal(save, goal).save : save));
+  }
+
+  async function sealChapterFifteen() {
+    let transaction = null;
+    commitSaves(current => current.map(save => {
+      if (save.id !== activeSaveId) return save;
+      transaction = sealChapterFifteenPresentation(save, new Date().toISOString());
+      return transaction.settled ? {...transaction.save, updatedAt:new Date().toISOString()} : save;
+    }));
+    return transaction;
+  }
+
+  function enterChapterFourteen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterFourteenStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-14");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-fourteen");
+  }
+
+  function advanceChapterFourteen(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterFourteenPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterFourteen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterFourteenStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.record) return;
+    claimMissionForActiveSave("story-14");
+  }
+
+  function startChapterFourteenActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterFourteenStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.record) return;
+    setScreen("final-promise");
+  }
+
+  function enterFinalPromise() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterFourteenStoryModel(current).status !== "claimed") return enterChapterFourteen();
+    setScreen("final-promise");
+  }
+
+  function enterChapterThirteen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterThirteenStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-13");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-thirteen");
+  }
+
+  function advanceChapterThirteen(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterThirteenPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterThirteen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterThirteenStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.record) return;
+    claimMissionForActiveSave("story-13");
+  }
+
+  function startChapterThirteenActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterThirteenStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.record) return;
+    setScreen("night-operations");
+  }
+
+  function enterNightOperations() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterThirteenStoryModel(current).status !== "claimed") return enterChapterThirteen();
+    setScreen("night-operations");
+  }
+
+  function enterChapterTwelve() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterTwelveStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-12");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-twelve");
+  }
+
+  function advanceChapterTwelve(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterTwelvePresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterTwelve() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterTwelveStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.record) return;
+    claimMissionForActiveSave("story-12");
+  }
+
+  function startChapterTwelveActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterTwelveStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.record) return;
+    setScreen("storm-relay");
+  }
+
+  function enterStormRelay() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterTwelveStoryModel(current).status !== "claimed") return enterChapterTwelve();
+    setScreen("storm-relay");
+  }
+
+  function enterChapterEleven() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterElevenStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-11");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-eleven");
+  }
+
+  function advanceChapterEleven(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterElevenPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterEleven() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterElevenStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.record) return;
+    claimMissionForActiveSave("story-11");
+  }
+
+  function startChapterElevenActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterElevenStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.record) return;
+    setScreen("listening");
+  }
+
+  function enterListening() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterElevenStoryModel(current).status !== "claimed") return enterChapterEleven();
+    setScreen("listening");
+  }
+
+  function enterChapterTen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (!current) return;
+    const model = chapterTenStoryModel(current);
+    if (model.status === "available") {
+      const accepted = acceptMissionForActiveSave("story-10");
+      if (!accepted?.accepted) return;
+    } else if (!model.playable) return;
+    setScreen("chapter-ten");
+  }
+
+  function advanceChapterTen(beat) {
+    commitSaves((current) => current.map((save) => {
+      if (save.id !== activeSaveId) return save;
+      const result = advanceChapterTenPresentation(save, beat);
+      return result.updated ? { ...result.save, updatedAt: new Date().toISOString() } : save;
+    }));
+  }
+
+  function claimChapterTen() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterTenStoryModel(current);
+    if (model.status !== "ready" || model.step !== 4 || !model.candidate) return;
+    claimMissionForActiveSave("story-10");
+  }
+
+  function startChapterTenActivity() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    const model = chapterTenStoryModel(current);
+    if (!model.playable || model.step !== 2 || model.candidate) return;
+    setScreen("contest");
+  }
+
+  function enterContest() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterTenStoryModel(current).status !== "claimed") return enterChapterTen();
+    setScreen("contest");
+  }
+
+  function enterCoordinateRelay() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterNineStoryModel(current).status !== "claimed") return enterChapterNine();
+    setScreen("coordinate-relay");
+  }
+
+  function enterServiceNet() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterEightStoryModel(current).status !== "claimed") return enterChapterEight();
+    setScreen("service-net");
+  }
+
+  function enterQslStory() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterSevenStoryModel(current).status !== "claimed") return enterChapterSeven();
+    setScreen("qsl-story");
+  }
+
+  function enterExpedition() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    if (chapterSixStoryModel(current).status !== "claimed") return enterChapterSix();
+    setScreen("expedition");
+  }
+
+  function enterHomeStation() {
+    const current = savesRef.current.find((item) => item.id === activeSaveId);
+    setScreen(chapterOneStoryModel(current).playable ? "chapter-one" : chapterTwoStoryModel(current).playable ? "chapter-two" : chapterThreeStoryModel(current).playable ? "chapter-three" : chapterFourStoryModel(current).playable ? "chapter-four" : chapterFiveStoryModel(current).playable ? "chapter-five" : chapterSixStoryModel(current).playable ? "chapter-six" : chapterSevenStoryModel(current).playable ? "chapter-seven" : chapterEightStoryModel(current).playable ? "chapter-eight" : chapterNineStoryModel(current).playable ? "chapter-nine" : chapterTenStoryModel(current).playable ? "chapter-ten" : chapterElevenStoryModel(current).playable ? "chapter-eleven" : chapterTwelveStoryModel(current).playable ? "chapter-twelve" : chapterThirteenStoryModel(current).playable ? "chapter-thirteen" : chapterFourteenStoryModel(current).playable ? "chapter-fourteen" : chapterFifteenStoryModel(current).playable ? "chapter-fifteen" : "station");
+  }
+
   let currentScreen;
-  if (screen === "start") currentScreen = <StartScreen language={language} setLanguage={setLanguage} onStart={() => setScreen("saves")} onPractice={() => enterPractice("start")} onSettings={() => setSettingsOpen(true)} onManual={() => setManualOpen(true)} />;
+  if (screen === "chapter-one-review") currentScreen = <ChapterOneReviewScreen language={language} onBack={leaveChapterOneReview} onSettings={() => setSettingsOpen(true)} inputBlocked={settingsOpen} />;
+  else if (screen === "chapter-one" && activeSave) currentScreen = <ChapterOneStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterOne} onEnterStation={() => setScreen("station")} onClaim={claimChapterOne}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-two" && activeSave) currentScreen = <ChapterTwoStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterTwo} onEnterStation={() => setScreen("station")} onClaim={claimChapterTwo}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-three" && activeSave) currentScreen = <ChapterThreeStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterThree} onEnterStation={() => setScreen("station")} onClaim={claimChapterThree}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-four" && activeSave) currentScreen = <ChapterFourStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterFour} onEnterStation={() => setScreen("station")} onClaim={claimChapterFour}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-five" && activeSave) currentScreen = <ChapterFiveStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterFive} onEnterActivity={startChapterFiveActivity} onClaim={claimChapterFive}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-six" && activeSave) currentScreen = <ChapterSixStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterSix} onEnterActivity={startChapterSixActivity} onClaim={claimChapterSix}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-seven" && activeSave) currentScreen = <ChapterSevenStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterSeven} onEnterActivity={startChapterSevenActivity} onClaim={claimChapterSeven}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-eight" && activeSave) currentScreen = <ChapterEightStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterEight} onEnterActivity={startChapterEightActivity} onClaim={claimChapterEight}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-nine" && activeSave) currentScreen = <ChapterNineStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterNine} onEnterActivity={startChapterNineActivity} onClaim={claimChapterNine}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-ten" && activeSave) currentScreen = <ChapterTenStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterTen} onEnterActivity={startChapterTenActivity} onClaim={claimChapterTen}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-eleven" && activeSave) currentScreen = <ChapterElevenStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterEleven} onEnterActivity={startChapterElevenActivity} onClaim={claimChapterEleven}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-fifteen" && activeSave) currentScreen = <ChapterFifteenStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterFifteen} onChooseGoal={chooseChapterFifteen} onSeal={sealChapterFifteen}
+    onEnterActivity={startChapterFifteenActivity} onClaim={claimChapterFifteen}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-fourteen" && activeSave) currentScreen = <ChapterFourteenStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterFourteen} onEnterActivity={startChapterFourteenActivity} onClaim={claimChapterFourteen}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-thirteen" && activeSave) currentScreen = <ChapterThirteenStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterThirteen} onEnterActivity={startChapterThirteenActivity} onClaim={claimChapterThirteen}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "chapter-twelve" && activeSave) currentScreen = <ChapterTwelveStoryScreen
+    key={activeSave.id} language={language} save={activeSave} inputBlocked={settingsOpen}
+    onAdvance={advanceChapterTwelve} onEnterActivity={startChapterTwelveActivity} onClaim={claimChapterTwelve}
+    onBack={() => setScreen("home")} onSettings={() => setSettingsOpen(true)}
+  />;
+  else if (screen === "start") currentScreen = <StartScreen language={language} setLanguage={setLanguage} onStart={() => setScreen("saves")} onPractice={() => enterPractice("start")} onSettings={() => setSettingsOpen(true)} onManual={() => setManualOpen(true)} />;
   else if (screen === "saves") currentScreen = <SaveSelectScreen language={language} saves={saves} activeSaveId={activeSaveId} defaultKeyType={keyType} defaultAutomaticKeyWpm={automaticKeyWpm} defaultQsoGuidance={qsoGuidance} onLoad={selectSave} onCreate={createAndSelect} onDelete={deleteSave} onBack={() => setScreen("start")} />;
-  else if (screen === "home" && activeSave) currentScreen = <HomeScreen language={language} save={activeSave} onPurchase={purchaseForActiveSave} onEquipItem={equipForActiveSave} onUnlockTechnology={unlockTechnologyForActiveSave} onAcceptMission={acceptMissionForActiveSave} onClaimMission={claimMissionForActiveSave} onAbandonMission={abandonMissionForActiveSave} onEnterLights={enterLights} onEnterExpedition={() => setScreen("expedition")} onEnterQslStory={() => setScreen("qsl-story")} onEnterServiceNet={() => setScreen("service-net")} onEnterCoordinateRelay={() => setScreen("coordinate-relay")} onEnterContest={() => setScreen("contest")} onEnterListening={() => setScreen("listening")} onEnterStormRelay={() => setScreen("storm-relay")} onEnterNightOperations={() => setScreen("night-operations")} onEnterFinalPromise={() => setScreen("final-promise")} onSettleFirstPage={settleFirstPageForActiveSave} onUpdateOpenStationGoal={updateOpenStationGoalForActiveSave} onConfirmQslChoice={confirmQslChoiceForActiveSave} onEnterStation={() => setScreen("station")} onEnterPractice={() => enterPractice("home")} onBack={() => setScreen("saves")} onSettings={() => setSettingsOpen(true)} />;
+  else if (screen === "home" && activeSave) currentScreen = <HomeScreen language={language} save={activeSave} onPurchase={purchaseForActiveSave} onEquipItem={equipForActiveSave} onUnlockTechnology={unlockTechnologyForActiveSave} onAcceptMission={acceptMissionForActiveSave} onClaimMission={claimMissionForActiveSave} onAbandonMission={abandonMissionForActiveSave} onEnterChapterOne={enterChapterOne} onEnterChapterTwo={enterChapterTwo} onEnterChapterThree={enterChapterThree} onEnterChapterFour={enterChapterFour} onEnterChapterFive={enterChapterFive} onEnterChapterSix={enterChapterSix} onEnterChapterSeven={enterChapterSeven} onEnterChapterEight={enterChapterEight} onEnterChapterNine={enterChapterNine} onEnterChapterTen={enterChapterTen} onEnterChapterEleven={enterChapterEleven} onEnterChapterTwelve={enterChapterTwelve} onEnterChapterThirteen={enterChapterThirteen} onEnterChapterFourteen={enterChapterFourteen} onEnterChapterFifteen={enterChapterFifteen} onEnterLights={enterLights} onEnterExpedition={enterExpedition} onEnterQslStory={enterQslStory} onEnterServiceNet={enterServiceNet} onEnterCoordinateRelay={enterCoordinateRelay} onEnterContest={enterContest} onEnterListening={enterListening} onEnterStormRelay={enterStormRelay} onEnterNightOperations={enterNightOperations} onEnterFinalPromise={enterFinalPromise} onSettleFirstPage={settleFirstPageForActiveSave} onUpdateOpenStationGoal={updateOpenStationGoalForActiveSave} onConfirmQslChoice={confirmQslChoiceForActiveSave} onEnterStation={enterHomeStation} onEnterPractice={() => enterPractice("home")} onBack={() => setScreen("saves")} onSettings={() => setSettingsOpen(true)} />;
   else if (screen === "practice") {
     const persistentStats = practiceStatsByMode(activeSave?.practiceRecords);
     if (activeSave?.practiceRecords) {
@@ -1832,7 +2562,9 @@ export function App() {
     inputBlocked={settingsOpen}
     onActivityRisk={setActivityRisk}
     onSettle={settleLightsForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterFive}
+    onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(lightsMode === "story" && chapterFiveStoryModel(activeSave).playable ? "chapter-five" : "home")}
   />;
   else if (screen === "expedition" && activeSave) currentScreen = <ExpeditionScreen
     key={`${activeSave.id}:expedition`}
@@ -1842,7 +2574,8 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateExpeditionRunForActiveSave}
     onSettle={settleExpeditionForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterSix} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterSixStoryModel(activeSave).playable ? "chapter-six" : "home")}
   />;
   else if (screen === "qsl-story" && activeSave) currentScreen = <QslStoryScreen
     key={`${activeSave.id}:qsl-story`}
@@ -1853,7 +2586,8 @@ export function App() {
     onRunChange={updateQslStoryRunForActiveSave}
     onSettle={settleQslStoryForActiveSave}
     onConfirmSourceChoice={confirmQslChoiceForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterSeven} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterSevenStoryModel(activeSave).playable ? "chapter-seven" : "home")}
   />;
   else if (screen === "service-net" && activeSave) currentScreen = <ServiceNetScreen
     key={`${activeSave.id}:service-net`}
@@ -1863,7 +2597,8 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateServiceNetRunForActiveSave}
     onSettle={settleServiceNetForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterEight} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterEightStoryModel(activeSave).playable ? "chapter-eight" : "home")}
   />;
   else if (screen === "coordinate-relay" && activeSave) currentScreen = <CoordinateRelayScreen
     key={`${activeSave.id}:coordinate-relay`}
@@ -1873,7 +2608,8 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateCoordinateRelayRunForActiveSave}
     onSettle={settleCoordinateRelayForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterNine} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterNineStoryModel(activeSave).playable ? "chapter-nine" : "home")}
   />;
   else if (screen === "contest" && activeSave) currentScreen = <ContestScreen
     key={`${activeSave.id}:contest`}
@@ -1883,7 +2619,8 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateContestRunForActiveSave}
     onSettle={settleContestForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterTen} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterTenStoryModel(activeSave).playable ? "chapter-ten" : "home")}
   />;
   else if (screen === "listening" && activeSave) currentScreen = <ListeningScreen
     key={`${activeSave.id}:listening`}
@@ -1893,7 +2630,8 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateListeningRunForActiveSave}
     onSettle={settleListeningForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterEleven} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterElevenStoryModel(activeSave).playable ? "chapter-eleven" : "home")}
   />;
   else if (screen === "storm-relay" && activeSave) currentScreen = <StormRelayScreen
     key={`${activeSave.id}:storm-relay`}
@@ -1903,7 +2641,8 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateStormRelayRunForActiveSave}
     onSettle={settleStormRelayForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterTwelve} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterTwelveStoryModel(activeSave).playable ? "chapter-twelve" : "home")}
   />;
   else if (screen === "night-operations" && activeSave) currentScreen = <NightOperationsScreen
     key={`${activeSave.id}:night-operations`}
@@ -1913,7 +2652,8 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateNightOperationsRunForActiveSave}
     onSettle={settleNightOperationsForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterThirteen} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterThirteenStoryModel(activeSave).playable ? "chapter-thirteen" : "home")}
   />;
   else if (screen === "final-promise" && activeSave) currentScreen = <FinalPromiseScreen
     key={`${activeSave.id}:final-promise`}
@@ -1923,18 +2663,30 @@ export function App() {
     onActivityRisk={setActivityRisk}
     onRunChange={updateFinalPromiseRunForActiveSave}
     onSettle={settleFinalPromiseForActiveSave}
-    onBack={() => setScreen("home")}
+    onContinueStory={enterChapterFourteen} onSettings={() => setSettingsOpen(true)}
+    onBack={() => setScreen(chapterFourteenStoryModel(activeSave).playable ? "chapter-fourteen" : "home")}
   />;
-  else if (activeSave) currentScreen = <StationScreen key={activeSave.id} language={language} keyType={activeSave.keyType ?? keyType} save={activeSave} onActivityRisk={setActivityRisk} onSaveUpdate={updateActiveSave} inputBlocked={settingsOpen} onSettings={() => setSettingsOpen(true)} onBack={() => setScreen("home")} />;
+  else if (activeSave) currentScreen = <StationScreen key={activeSave.id} language={language} keyType={activeSave.keyType ?? keyType} save={activeSave} onActivityRisk={setActivityRisk} onSaveUpdate={updateActiveSave} inputBlocked={settingsOpen} reviewAssist={Boolean(localReviewBoot)} onSettings={() => setSettingsOpen(true)} onBack={() => setScreen("home")} onContinueStory={(chapter) => chapter === 15 ? enterChapterFifteen() : chapter === 4 ? enterChapterFour() : chapter === 3 ? enterChapterThree() : chapter === 2 ? enterChapterTwo() : enterChapterOne()} />;
   else currentScreen = <SaveSelectScreen language={language} saves={saves} activeSaveId={activeSaveId} defaultKeyType={keyType} defaultAutomaticKeyWpm={automaticKeyWpm} defaultQsoGuidance={qsoGuidance} onLoad={selectSave} onCreate={createAndSelect} onDelete={deleteSave} onBack={() => setScreen("start")} />;
-  const activeChapter = chapterForScreen(screen, activeSave);
+  if (localReviewBoot && !["chapter-one", "chapter-one-review", "station"].includes(screen)) currentScreen = <ChapterOneLocalMenu
+    language={language} save={activeSave} inputBlocked={settingsOpen}
+    onContinue={enterChapterOne} onReview={() => setScreen("chapter-one-review")} onSettings={() => setSettingsOpen(true)}
+    onReset={() => {
+      const next = bootstrapChapterOneLocalReview(globalThis.localStorage, { reset: true });
+      commitSaves(next.saves);
+      setActiveSaveId(next.activeSaveId);
+      setAchievementQueue([]);
+      setScreen("chapter-one");
+    }}
+  />;
+  const activeChapter = localReviewBoot || screen === "chapter-one-review" ? 1 : chapterForScreen(screen, activeSave);
   return <>
     <Suspense fallback={<main className="screen route-loading-screen" aria-busy="true" />}>
       <ChapterMediaStage chapter={activeChapter} settings={mediaSettings} paused={settingsOpen}>
         {currentScreen}
       </ChapterMediaStage>
     </Suspense>
-    <NetworkIndicator language={language} />
+    {!localReviewBoot && !["chapter-one-review", "chapter-one", "chapter-two", "chapter-three", "chapter-four", "chapter-five", "chapter-six", "chapter-seven", "chapter-eight", "chapter-nine", "chapter-ten", "chapter-eleven", "chapter-twelve", "chapter-thirteen", "chapter-fourteen", "chapter-fifteen"].includes(screen) && <NetworkIndicator language={language} />}
     <Suspense fallback={null}><AchievementNotification
         language={language}
         activeAchievement={achievementQueue[0] ?? null}
@@ -1944,9 +2696,9 @@ export function App() {
     {manualOpen && <Suspense fallback={null}><StationManualModal language={language} onClose={() => setManualOpen(false)} /></Suspense>}
     {settingsOpen && <SettingsModal
       language={language}
-      keyType={activeSave && ["home", "station", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen) ? activeSave.keyType : keyType}
-      automaticKeyWpm={activeSave && ["home", "station", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen) ? activeSave.automaticKeyWpm : automaticKeyWpm}
-      qsoGuidance={activeSave && ["home", "station", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen) ? activeSave.qsoGuidance : qsoGuidance}
+      keyType={activeSave && ["home", "station", "chapter-one", "chapter-two", "chapter-three", "chapter-four", "chapter-five", "chapter-six", "chapter-seven", "chapter-eight", "chapter-nine", "chapter-ten", "chapter-eleven", "chapter-twelve", "chapter-thirteen", "chapter-fourteen", "chapter-fifteen", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen) ? activeSave.keyType : keyType}
+      automaticKeyWpm={activeSave && ["home", "station", "chapter-one", "chapter-two", "chapter-three", "chapter-four", "chapter-five", "chapter-six", "chapter-seven", "chapter-eight", "chapter-nine", "chapter-ten", "chapter-eleven", "chapter-twelve", "chapter-thirteen", "chapter-fourteen", "chapter-fifteen", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen) ? activeSave.automaticKeyWpm : automaticKeyWpm}
+      qsoGuidance={activeSave && ["home", "station", "chapter-one", "chapter-two", "chapter-three", "chapter-four", "chapter-five", "chapter-six", "chapter-seven", "chapter-eight", "chapter-nine", "chapter-ten", "chapter-eleven", "chapter-twelve", "chapter-thirteen", "chapter-fourteen", "chapter-fifteen", "lights", "expedition", "qsl-story", "service-net", "coordinate-relay", "contest", "listening", "storm-relay", "night-operations", "final-promise"].includes(screen) ? activeSave.qsoGuidance : qsoGuidance}
       mediaSettings={mediaSettings}
       onApply={applySettings}
       onClose={() => setSettingsOpen(false)}
