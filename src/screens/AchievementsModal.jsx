@@ -278,6 +278,7 @@ export function AchievementNotification({
   language,
   activeAchievement,
   queueSize = 0,
+  suspended = false,
   onDismiss,
 }) {
   const t = TEXT[language] ?? TEXT.en;
@@ -297,6 +298,7 @@ export function AchievementNotification({
   return (
     <div
       className="achievement-notification-region"
+      hidden={suspended}
       role="status"
       aria-live="polite"
       aria-atomic="true"

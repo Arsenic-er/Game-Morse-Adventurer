@@ -1,4 +1,29 @@
+import {chapterFifteenStoryText} from "./chapterFifteenStoryText.js";
+import {chapterFifteenStoryModel} from "../game/chapterFifteenStory.js";
+import {chapterFourteenStoryText} from "./chapterFourteenStoryText.js";
+import {chapterFourteenStoryModel} from "../game/chapterFourteenStory.js";
+import {chapterThirteenStoryText} from "./chapterThirteenStoryText.js";
+import {chapterThirteenStoryModel} from "../game/chapterThirteenStory.js";
+import {chapterElevenStoryText} from "./chapterElevenStoryText.js";
+import {chapterTwelveStoryText} from "./chapterTwelveStoryText.js";
+import {chapterElevenStoryModel} from "../game/chapterElevenStory.js";
+import {chapterTwelveStoryModel} from "../game/chapterTwelveStory.js";
+import {chapterTenStoryText} from "./chapterTenStoryText.js";
+import {chapterTenStoryModel} from "../game/chapterTenStory.js";
+import { chapterNineStoryText } from "./chapterNineStoryText.js";
+import { chapterNineStoryModel } from "../game/chapterNineStory.js";
+import { chapterEightStoryText } from "./chapterEightStoryText.js";
+import { chapterEightStoryModel } from "../game/chapterEightStory.js";
+import { chapterSevenStoryText } from "./chapterSevenStoryText.js";
+import { chapterSevenStoryModel } from "../game/chapterSevenStory.js";
+import { chapterSixStoryText } from "./chapterSixStoryText.js";
+import { chapterFiveStoryText } from "./chapterFiveStoryText.js";
 import { useEffect, useState } from "react";
+import { chapterOneStoryLabels } from "./chapterOneStoryLabels.js";
+import { chapterTwoStoryText } from "./chapterTwoStoryText.js";
+import { chapterThreeStoryText } from "./chapterThreeStoryText.js";
+import { chapterFourStoryText } from "./chapterFourStoryText.js";
+import { HomeHotspot } from "../components/HomeHotspot.jsx";
 import {
   ArrowLeft, BookOpenText, Books, Broadcast, Check, ClipboardText, Coins, FileMagnifyingGlass, GearSix, GridFour, Laptop, MapPin, Notebook,
   Package, Radio, Storefront, TreeStructure, Trophy, Users, Warehouse, Wrench, X,
@@ -538,7 +563,7 @@ function WarehouseModal({ language, save, onEquipItem, onUnlockTechnology, onClo
   );
 }
 
-export function HomeScreen({ language, save, onPurchase, onEquipItem, onUnlockTechnology, onAcceptMission, onClaimMission, onAbandonMission, onEnterLights, onEnterExpedition, onEnterQslStory, onEnterServiceNet, onEnterCoordinateRelay, onEnterContest, onEnterListening, onEnterStormRelay, onEnterNightOperations, onEnterFinalPromise, onSettleFirstPage, onUpdateOpenStationGoal, onConfirmQslChoice, onEnterStation, onEnterPractice, onBack, onSettings }) {
+export function HomeScreen({ language, save, onPurchase, onEquipItem, onUnlockTechnology, onAcceptMission, onClaimMission, onAbandonMission, onEnterChapterOne, onEnterChapterTwo, onEnterChapterThree, onEnterChapterFour, onEnterChapterFive, onEnterChapterSix, onEnterChapterSeven, onEnterChapterEight, onEnterChapterNine, onEnterChapterTen, onEnterChapterEleven, onEnterChapterTwelve, onEnterChapterThirteen, onEnterChapterFourteen, onEnterChapterFifteen, onEnterLights, onEnterExpedition, onEnterQslStory, onEnterServiceNet, onEnterCoordinateRelay, onEnterContest, onEnterListening, onEnterStormRelay, onEnterNightOperations, onEnterFinalPromise, onSettleFirstPage, onUpdateOpenStationGoal, onConfirmQslChoice, onEnterStation, onEnterPractice, onBack, onSettings }) {
   const t = TEXT[language] ?? TEXT.en;
   const openStationText = OPEN_STATION_TEXT[language] ?? OPEN_STATION_TEXT.en;
   const location = getLocation(save.locationId);
@@ -570,16 +595,16 @@ export function HomeScreen({ language, save, onPurchase, onEquipItem, onUnlockTe
   const localTime = clock.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: location.timeZone });
   return (
     <main className="screen home-screen">
+      <div className="home-room-scene">
       <div className="home-window-slot"><LocationArtwork location={location} antennaId={save.antennaId} clock={clock} className="home-window-artwork" animated /></div>
       <img className="home-room-overlay" src="./assets/home-room-overlay.png" alt="" />
       <span className="home-lantern-flicker" aria-hidden="true" />
-      <header className="home-topbar"><h1>{t.title}</h1><span><Radio size={18} weight="fill" />21.060 MHz · CW</span><b>{save.callsign}</b><span>{t.local} {localTime}</span><button className="home-mission-button" data-action="open-missions" onClick={() => setPanel("missions")} aria-label={t.missions}><ClipboardText size={21} /></button><button onClick={onBack} aria-label={t.back}><ArrowLeft size={21} /></button><button onClick={onSettings} aria-label={t.settings}><GearSix size={21} /></button></header>
 
-      <button className="home-hotspot hotspot-warehouse" aria-label={t.warehouse} onClick={() => setPanel("warehouse")}><span><Warehouse size={22} weight="fill" />{t.warehouse}</span></button>
-      <button className="home-hotspot hotspot-station" aria-label={t.station} onClick={onEnterStation}><span><Radio size={22} weight="fill" />{t.station}</span></button>
-      <button className="home-hotspot hotspot-store" data-action="open-store" aria-label={t.store} onClick={() => setPanel("store")}><span><Laptop size={22} weight="fill" />{t.store}</span></button>
-      <button
-        className="home-hotspot hotspot-practice"
+      <HomeHotspot target="warehouse" aria-label={t.warehouse} onClick={() => setPanel("warehouse")}><span><Warehouse size={22} weight="fill" />{t.warehouse}</span></HomeHotspot>
+      <HomeHotspot target="station" aria-label={t.station} onClick={onEnterStation}><span><Radio size={22} weight="fill" />{t.station}</span></HomeHotspot>
+      <HomeHotspot target="store" data-action="open-store" aria-label={t.store} onClick={() => setPanel("store")}><span><Laptop size={22} weight="fill" />{t.store}</span></HomeHotspot>
+      <HomeHotspot
+        target="practice"
         data-action="enter-practice"
         data-testid="home-practice-hotspot"
         data-practice-completed={practiceProgress.completedLessons}
@@ -598,30 +623,49 @@ export function HomeScreen({ language, save, onPurchase, onEquipItem, onUnlockTe
           aria-hidden="true"
         />
         <span className="home-practice-label"><Books size={22} weight="fill" /><span><strong>{t.practice}</strong><small>{practiceProgressLabel}</small></span></span>
-      </button>
-      <button className="home-hotspot hotspot-log" aria-label={t.log} onClick={() => setPanel("log")}><span><Notebook size={22} weight="fill" />{t.log}</span></button>
-      <button className="home-hotspot hotspot-achievements" aria-label={t.achievements} onClick={() => setPanel("achievements")}><span><Trophy size={22} weight="fill" />{t.achievements}</span></button>
+      </HomeHotspot>
+      <HomeHotspot target="log" aria-label={t.log} onClick={() => setPanel("log")}><span><Notebook size={22} weight="fill" />{t.log}</span></HomeHotspot>
+      <HomeHotspot target="achievements" aria-label={t.achievements} onClick={() => setPanel("achievements")}><span><Trophy size={22} weight="fill" />{t.achievements}</span></HomeHotspot>
+      <span className="home-newspaper-callsign" aria-hidden="true">{save.callsign}</span>
+      <span className="home-location-label"><Radio size={15} />{locationName(location, language)}</span>
+      </div>
+      <header className="home-topbar"><h1>{t.title}</h1><span><Radio size={18} weight="fill" />21.060 MHz · CW</span><b>{save.callsign}</b><span>{t.local} {localTime}</span><button className="home-mission-button" data-action="open-missions" onClick={() => setPanel("missions")} aria-label={t.missions}><ClipboardText size={21} /></button><button onClick={onBack} aria-label={t.back}><ArrowLeft size={21} /></button><button onClick={onSettings} aria-label={t.settings}><GearSix size={21} /></button></header>
+      {onEnterChapterThree && save.missionState?.claimedMissionIds?.includes("story-02") && !save.missionState?.claimedMissionIds?.includes("story-03") && <button className="home-chapter-one-button" data-action="enter-chapter-three-home" onClick={onEnterChapterThree}><BookOpenText size={20} />{chapterThreeStoryText(language).entry}</button>}
+      {onEnterChapterFour && save.missionState?.claimedMissionIds?.includes("story-03") && !save.missionState?.claimedMissionIds?.includes("story-04") && <button className="home-chapter-one-button" data-action="enter-chapter-four-home" onClick={onEnterChapterFour}><BookOpenText size={20} />{chapterFourStoryText(language).entry}</button>}
+      {onEnterChapterSix && save.missionState?.claimedMissionIds?.includes("story-05") && !save.missionState?.claimedMissionIds?.includes("story-06") && <button className="home-chapter-one-button" data-action="enter-chapter-six-home" onClick={onEnterChapterSix}><BookOpenText size={20} />{chapterSixStoryText(language).entry}</button>}
+      {onEnterChapterFive && save.missionState?.claimedMissionIds?.includes("story-04") && !save.missionState?.claimedMissionIds?.includes("story-05") && <button className="home-chapter-one-button" data-action="enter-chapter-five-home" onClick={onEnterChapterFive}><BookOpenText size={20} />{chapterFiveStoryText(language).entry}</button>}
+      {onEnterChapterTwo && save.missionState?.claimedMissionIds?.includes("story-01") && !save.missionState?.claimedMissionIds?.includes("story-02") && <button className="home-chapter-one-button" data-action="enter-chapter-two-home" onClick={onEnterChapterTwo}><BookOpenText size={20} />{chapterTwoStoryText(language).entry}</button>}
+      {onEnterChapterOne && !save.missionState?.claimedMissionIds?.includes("story-01") && <button className="home-chapter-one-button" data-action="enter-chapter-one-home" onClick={onEnterChapterOne}><BookOpenText size={20} />{chapterOneStoryLabels(language).entry}</button>}
       <button className="home-people-qsl-button" data-action="open-people-qsl" aria-label={t.peopleQsl} onClick={() => setPanel("people-qsl")}><Users size={20} weight="fill" />{t.peopleQsl}</button>
       {expeditionReplay && <button className="home-expedition-button" data-action="enter-expedition-home" aria-label={t.expedition} onClick={onEnterExpedition}><Broadcast size={20} weight="fill" />{t.expedition}</button>}
+      {onEnterChapterSeven && ["available","active","ready"].includes(chapterSevenStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-seven-home" onClick={onEnterChapterSeven}><BookOpenText size={20} />{chapterSevenStoryText(language).entry}</button>}
+      {onEnterChapterEight && ["available","active","ready"].includes(chapterEightStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-eight-home" onClick={onEnterChapterEight}><BookOpenText size={20} />{chapterEightStoryText(language).entry}</button>}
+      {onEnterChapterNine && ["available","active","ready"].includes(chapterNineStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-nine-home" onClick={onEnterChapterNine}><BookOpenText size={20} />{chapterNineStoryText(language).entry}</button>}
+      {onEnterChapterTen && ["available","active","ready"].includes(chapterTenStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-ten-home" onClick={onEnterChapterTen}><BookOpenText size={20} />{chapterTenStoryText(language).entry}</button>}
+      {onEnterChapterEleven && ["available","active","ready"].includes(chapterElevenStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-eleven-home" onClick={onEnterChapterEleven}><BookOpenText size={20} />{chapterElevenStoryText(language).entry}</button>}
+      {onEnterChapterTwelve && ["available","active","ready"].includes(chapterTwelveStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-twelve-home" onClick={onEnterChapterTwelve}><BookOpenText size={20} />{chapterTwelveStoryText(language).entry}</button>}
+      {onEnterChapterThirteen && ["available","active","ready"].includes(chapterThirteenStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-thirteen-home" onClick={onEnterChapterThirteen}><BookOpenText size={20} />{chapterThirteenStoryText(language).entry}</button>}
+      {onEnterChapterFifteen && ["available","active","ready"].includes(chapterFifteenStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-fifteen-home" onClick={onEnterChapterFifteen}><BookOpenText size={20} />{chapterFifteenStoryText(language).entry}</button>}
+      {onEnterChapterFourteen && ["available","active","ready"].includes(chapterFourteenStoryModel(save).status) && <button className="home-chapter-one-button" data-action="enter-chapter-fourteen-home" onClick={onEnterChapterFourteen}><BookOpenText size={20} />{chapterFourteenStoryText(language).entry}</button>}
       {qslStoryReplay && <button className="home-qsl-story-button" data-action="enter-qsl-story-home" aria-label={t.qslStory} onClick={onEnterQslStory}><FileMagnifyingGlass size={20} weight="fill" />{t.qslStory}</button>}
       {serviceNetReplay && <button className="home-service-net-button" data-action="enter-service-net-home" aria-label={t.serviceNet} onClick={onEnterServiceNet}><Broadcast size={20} weight="fill" />{t.serviceNet}</button>}
       {coordinateRelayReplay && <button className="home-coordinate-relay-button" data-action="enter-coordinate-relay-home" aria-label={t.coordinateRelay} onClick={onEnterCoordinateRelay}><GridFour size={20} weight="fill" />{t.coordinateRelay}</button>}
-      {contestReplay && <button className="home-contest-button" data-action="enter-contest-home" aria-label={t.contest} onClick={onEnterContest}><Trophy size={20} weight="fill" />{t.contest}</button>}
-      {listeningReplay && <button className="home-listening-button" data-action="enter-listening-home" aria-label={t.listening} onClick={onEnterListening}><Broadcast size={20} weight="fill" />{t.listening}</button>}
-      {stormRelayReplay && <button className="home-storm-relay-button" data-action="enter-storm-relay-home" aria-label={stormText.title} onClick={onEnterStormRelay}><Broadcast size={20} weight="fill" />{stormText.title}</button>}
-      {nightReplay && <button className="home-night-operations-button" data-action="enter-night-operations-home" aria-label={nightText.title} onClick={onEnterNightOperations}><Broadcast size={20} weight="fill" />{nightText.title}</button>}
+      {(contestReplay || listeningReplay || stormRelayReplay || nightReplay || finalPromiseReplay) && <div className="home-contest-listening-actions">
       {finalPromiseReplay && <button className="home-final-promise-button" data-action="enter-final-promise-home" aria-label={finalPromiseText.title} onClick={onEnterFinalPromise}><BookOpenText size={20} weight="fill" />{finalPromiseText.title}</button>}
-      {pendingFirstPage && <button className="home-first-page-button" data-action="open-first-page" aria-label="First page" onClick={() => setPanel("first-page")}><BookOpenText size={20} weight="fill" />{pendingFirstPage.callsign}</button>}
-      {openStationUnlocked && <button className="home-open-station-button" data-action="open-open-station" aria-label={openStationText.title} onClick={() => setPanel("open-station")}><Radio size={20} weight="fill" />{openStationText.title}</button>}
+      {nightReplay && <button className="home-night-operations-button" data-action="enter-night-operations-home" aria-label={nightText.title} onClick={onEnterNightOperations}><Broadcast size={20} weight="fill" />{nightText.title}</button>}
+      {stormRelayReplay && <button className="home-storm-relay-button" data-action="enter-storm-relay-home" aria-label={stormText.title} onClick={onEnterStormRelay}><Broadcast size={20} weight="fill" />{stormText.title}</button>}
+      {listeningReplay && <button className="home-listening-button" data-action="enter-listening-home" aria-label={t.listening} onClick={onEnterListening}><Broadcast size={20} weight="fill" />{t.listening}</button>}
+      {contestReplay && <button className="home-contest-button" data-action="enter-contest-home" aria-label={t.contest} onClick={onEnterContest}><Trophy size={20} weight="fill" />{t.contest}</button>}
+      </div>}
+      {pendingFirstPage && !onEnterChapterFifteen && <button className="home-first-page-button" data-action="open-first-page" aria-label="First page" onClick={() => setPanel("first-page")}><BookOpenText size={20} weight="fill" />{pendingFirstPage.callsign}</button>}
+      {openStationUnlocked && <button className="home-chapter-one-button home-open-station-button" data-action="open-open-station" aria-label={openStationText.title} onClick={() => setPanel("open-station")}><Radio size={20} weight="fill" />{openStationText.title}</button>}
       {nightState.taskTreeUnlocked && <button className="home-station-operations-button" data-action="open-station-operations" aria-label={nightText.board} onClick={() => setPanel("station-operations")}><ClipboardText size={20} weight="fill" />{nightText.board}</button>}
       {coordinateState.toolUnlocked && <button className="home-structured-message-button" data-action="open-structured-messages" aria-label={t.structuredMessages} onClick={() => setPanel("structured-messages")}><ClipboardText size={20} weight="fill" />{t.structuredMessages}</button>}
-      <span className="home-newspaper-callsign" aria-hidden="true">{save.callsign}</span>
-      <span className="home-location-label"><Radio size={15} />{locationName(location, language)}</span>
       {panel === "warehouse" && <WarehouseModal language={language} save={save} onEquipItem={onEquipItem} onUnlockTechnology={onUnlockTechnology} onClose={() => setPanel(null)} />}
       {panel === "store" && <StoreModal language={language} save={save} onPurchase={onPurchase} onClose={() => setPanel(null)} />}
       {panel === "log" && <QsoLogModal language={language} save={save} onClose={() => setPanel(null)} />}
       {panel === "achievements" && <AchievementsModal language={language} save={save} onClose={() => setPanel(null)} />}
-      {panel === "missions" && <MissionCenterModal language={language} save={save} onAccept={onAcceptMission} onClaim={onClaimMission} onAbandon={onAbandonMission} onLaunchLights={onEnterLights} onLaunchExpedition={onEnterExpedition} onLaunchQslStory={onEnterQslStory} onLaunchServiceNet={onEnterServiceNet} onLaunchCoordinateRelay={onEnterCoordinateRelay} onLaunchContest={onEnterContest} onLaunchListening={onEnterListening} onLaunchStormRelay={onEnterStormRelay} onLaunchNightOperations={onEnterNightOperations} onLaunchFinalPromise={onEnterFinalPromise} onLaunchFirstPageQso={onEnterStation} onOpenStation={() => setPanel("open-station")} onClose={() => setPanel(null)} />}
+      {panel === "missions" && <MissionCenterModal language={language} save={save} onAccept={onAcceptMission} onClaim={onClaimMission} onAbandon={onAbandonMission} onLaunchChapterOne={onEnterChapterOne} onLaunchChapterTwo={onEnterChapterTwo} onLaunchChapterThree={onEnterChapterThree} onLaunchChapterFour={onEnterChapterFour} onLaunchChapterFive={onEnterChapterFive} onLaunchChapterSix={onEnterChapterSix} onLaunchChapterSeven={onEnterChapterSeven} onLaunchChapterEight={onEnterChapterEight} onLaunchChapterNine={onEnterChapterNine} onLaunchChapterTen={onEnterChapterTen} onLaunchChapterEleven={onEnterChapterEleven} onLaunchChapterTwelve={onEnterChapterTwelve} onLaunchChapterThirteen={onEnterChapterThirteen} onLaunchChapterFourteen={onEnterChapterFourteen} onLaunchChapterFifteen={onEnterChapterFifteen} onLaunchLights={onEnterLights} onLaunchExpedition={onEnterExpedition} onLaunchQslStory={onEnterQslStory} onLaunchServiceNet={onEnterServiceNet} onLaunchCoordinateRelay={onEnterCoordinateRelay} onLaunchContest={onEnterContest} onLaunchListening={onEnterListening} onLaunchStormRelay={onEnterStormRelay} onLaunchNightOperations={onEnterNightOperations} onLaunchFinalPromise={onEnterFinalPromise} onLaunchFirstPageQso={onEnterStation} onOpenStation={() => setPanel("open-station")} onClose={() => setPanel(null)} />}
       {panel === "first-page" && <FirstPageModal language={language} save={save} onSettle={onSettleFirstPage} onClose={() => setPanel(null)} />}
       {panel === "open-station" && <OpenStationModal language={language} save={save} onUpdateGoal={onUpdateOpenStationGoal} onClose={() => setPanel(null)} />}
       {panel === "people-qsl" && <PeopleAndQslModal language={language} save={save} onConfirmChoice={onConfirmQslChoice} onClose={() => setPanel(null)} />}
