@@ -190,7 +190,7 @@ function QsoAttemptHistory({ entry, language }) {
 
 export function QsoResultModal({
   language, failed = false, entry = null, moneyAwarded = 0, saved = false,
-  technologyPointsAwarded = 0, completedResearchProjects = [],
+  technologyPointsAwarded = 0, completedResearchProjects = [], children = null,
   rewardBreakdown = null, onSave, onRestart, onNext, onLeave, onClose, onContinueStory, storyChapter = 1,
 }) {
   const t = TEXT[language] ?? TEXT.en;
@@ -211,7 +211,7 @@ export function QsoResultModal({
             <p>{t.failedHint}</p>
           </div>
         ) : (
-          <div className="qso-result-body">
+          <div className={children ? "qso-result-body qso-result-body--listening" : "qso-result-body"}>
             <div className="qso-result-identity">
               <span><Radio size={19} weight="fill" />{t.callsign}</span>
               <strong>{entry?.callsign ?? "---"}</strong>
@@ -234,6 +234,7 @@ export function QsoResultModal({
               <div><dt>{reviewT.remoteWpm}</dt><dd>{value(entry?.remoteWpm, " WPM")}</dd></div>
               <div><dt>{reviewT.copyQueries}</dt><dd>{value(entry?.copyQueries ?? 0)}</dd></div>
             </dl>
+            {children}
             <QsoAttemptHistory entry={entry} language={language} />
             <div className="qso-result-rewards">
               <span>{saved ? t.saved : t.unsaved}</span>

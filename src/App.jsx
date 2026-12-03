@@ -82,6 +82,7 @@ import {
 } from "./qso/qsoEngine.js";
 import { responseDelayForNpc } from "./qso/operatorProfiles.js";
 import { qsoRepeatNoticeCopy } from "./qso/qsoRepeatNotice.js";
+import { lessonReplayWpm, receiveLessonPacket, rememberLessonHelp } from "./qso/chapterOneListeningAid.js";
 
 import { recordCompletedQso } from "./qso/qsoLog.js";
 import {
@@ -155,6 +156,7 @@ const ChapterOneLocalMenu = lazy(() => import("./screens/ChapterOneLocalMenu.jsx
   .then(({ ChapterOneLocalMenu: component }) => ({ default: component })));
 const ChapterOneReviewScreen = lazy(() => import("./screens/ChapterOneReviewScreen.jsx")
   .then(({ ChapterOneReviewScreen: component }) => ({ default: component })));
+const ChapterOneListeningAid = lazy(() => import("./screens/ChapterOneListeningAid.jsx"));
 const ReviewIncomingCaption = lazy(() => import("./components/ReviewIncomingCaption.jsx")
   .then(({ ReviewIncomingCaption: component }) => ({ default: component })));
 const SaveSelectScreen = lazy(() => import("./screens/SaveSelectScreen.jsx")
@@ -625,6 +627,12 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   const [reviewIncoming, setReviewIncoming] = useState("");
   const [reviewCaptionExpanded, setReviewCaptionExpanded] = useState(true);
   const reviewCaptionExpandedRef = useRef(true);
+  const listeningReplayRef = useRef(null);
+  const lessonOpen = useMemo(() => {
+    if (reviewAssist || window.cwgameSystem?.qaCapture) return false;
+    const story = chapterOneStoryModel(save);
+    return story.playable && story.step === 2 && !story.candidate;
+  }, [reviewAssist, save]);
   const [exitRequest, setExitRequest] = useState(null);
   const [windowActive, setWindowActive] = useState(() => (
     document.visibilityState !== "hidden" && document.hasFocus()
@@ -816,9 +824,15 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
         return;
       }
       setNpcPlaybackRecovering(false);
-      setQso((current) => (
-        current.phase === activePhase ? onNpcPlaybackFinished(current) : current
-      ));
+      setQso(current => {
+        if (current.phase !== activePhase || current.startedAt !== qso.startedAt
+          || current.npc.callsign !== qso.npc.callsign || current.npcMessage !== qso.npcMessage) return current;
+        const advanced = onNpcPlaybackFinished(current);
+        return lessonOpen ? receiveLessonPacket(current, advanced, {
+          startedAt: qso.startedAt, phase: activePhase, text: qso.npcMessage,
+          wpm: qso.replyWpm ?? qso.npc.wpm,
+        }) : advanced;
+      });
       cw.clearInput();
     });
     return () => {
@@ -830,7 +844,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   }, [
     antennaReady, briefingOpen, cw.clearInput, cw.playIncoming, exitRequest, inputBlocked, npcChannel, powered,
     npcPlaybackRetry, qso.npc.wpm, qso.npcMessage, qso.npcReplyDisposition, qso.phase, qso.replyWpm,
-    qsoPlaybackLifecycle, windowActive, reviewAssist,
+    qsoPlaybackLifecycle, windowActive, reviewAssist, lessonOpen, qso.startedAt, qso.npc.callsign,
   ]);
 
   keyInputStateRef.current = {
@@ -851,7 +865,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   useEffect(() => {
     function onDown(event) {
       const state = keyInputStateRef.current;
-      if (!state || state.mapOpen || state.briefingOpen || state.exitRequest || state.inputBlocked
+      if (listeningReplayRef.current || !state || state.mapOpen || state.briefingOpen || state.exitRequest || state.inputBlocked
         || state.semanticBusy || !state.powered || !state.antennaReady) return;
       if (["Space", "KeyZ", "KeyX", "F2", "F3"].includes(event.code)) event.preventDefault();
       if (event.repeat) return;
@@ -887,7 +901,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   }, [cw.beginAutomatic, cw.beginManual, cw.endAutomatic, cw.endManual, cw.stopAll]);
 
   async function submitReply() {
-    if (semanticBusy || !powered || !antennaReady || !qsoCanAcceptPlayer(qso) || retryRequired || !cw.analysis.pulseCount || cw.isPlaying || cw.isKeying) return;
+    if (listeningReplayRef.current || semanticBusy || !powered || !antennaReady || !qsoCanAcceptPlayer(qso) || retryRequired || !cw.analysis.pulseCount || cw.isPlaying || cw.isKeying) return;
     const decoded = cw.analysis.decoded;
     const normalizedDecoded = decoded.trim().replace(/\s+/g, " ").toUpperCase();
     const rawSample = {
@@ -1025,6 +1039,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
 
   function startNewQso() {
     if (qso.phase === QSO_PHASES.QSO_COMPLETE && !saved) return;
+    stopListeningReplay();
     setReviewIncoming("");
     const nextSerial = qsoSerial + 1;
     const nextNpc = selectNpcForQso(propagationMap, { playerEquipmentBonus, seed: `${propagationKey}:${nextSerial}` });
@@ -1099,7 +1114,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   }
 
   function handleKeyPointerDown(event) {
-    if (!powered || !antennaReady || !qsoCanAcceptPlayer(qso) || retryRequired) return;
+    if (listeningReplayRef.current || !powered || !antennaReady || !qsoCanAcceptPlayer(qso) || retryRequired) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     if (keyType === "manual") {
       cw.beginManual();
@@ -1185,6 +1200,44 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
   const storyModel = saved ? (storyChapter === 15 ? fifteenthStoryModel : storyChapter === 4 ? fourthStoryModel : storyChapter === 3 ? thirdStoryModel : storyChapter === 2 ? secondStoryModel : chapterOneStoryModel(save)) : null;
   const storyHasResult = storyChapter === 15 ? canContinueChapterFifteen(save, displayedResultEntry?.id) : storyChapter === 3 ? storyModel?.matchingQsoIds.includes(displayedResultEntry?.id) : storyModel?.candidate?.id === displayedResultEntry?.id;
   const continueStory = storyModel?.playable && storyHasResult && onContinueStory ? () => onContinueStory(storyChapter) : null;
+  // The result can outlive the call beat: saving advances the story, not this local receipt.
+  const received = qso.chapterOneRx?.source === qso.npc.callsign ? qso.chapterOneRx : null;
+  const lessonPractice = qso.phase === QSO_PHASES.QSO_COMPLETE;
+  const lessonPacket = lessonPractice ? (received?.selected ?? received?.fallback) :
+    lessonOpen && qsoCanAcceptPlayer(qso) ? received?.latest : null;
+  const lessonVisible = Boolean(lessonPacket && !reviewAssist && powered && antennaReady
+    && !mapOpen && !briefingOpen && !inputBlocked && !exitRequest && (!lessonPractice || !resultDismissed));
+  const lessonBusy = !windowActive || semanticBusy || cw.isPlaying || cw.isKeying;
+  function stopListeningReplay() {
+    if (listeningReplayRef.current !== null) {
+      listeningReplayRef.current = null;
+      cw.stopAll();
+    }
+  }
+  async function replayListeningPacket(text, { slow = false } = {}) {
+    if (!lessonVisible || lessonBusy || listeningReplayRef.current
+      || (text !== lessonPacket.text && text !== lessonPacket.segment)) return false;
+    const token = {};
+    listeningReplayRef.current = token;
+    if (!lessonPractice) setQso(current => rememberLessonHelp(current, lessonPacket.id));
+    try {
+      // Never transmit AGN/QRS, advance the QSO, or submit a practice score here.
+      return await cw.playIncoming(text, lessonReplayWpm(lessonPacket.wpm, slow));
+    } finally {
+      if (listeningReplayRef.current === token) listeningReplayRef.current = null;
+    }
+  }
+  const listeningPanel = lessonVisible ? <Suspense fallback={null}>
+    <ChapterOneListeningAid key={lessonPacket.id} language={language} packet={lessonPacket}
+      mode={lessonPractice ? "practice" : "live"} busy={lessonBusy}
+      onReplay={replayListeningPacket} onDismissReplay={stopListeningReplay}
+      onReveal={() => {
+        if (!lessonPractice) setQso(current => rememberLessonHelp(current, lessonPacket.id, { reveal: true }));
+      }} />
+  </Suspense> : null;
+  useEffect(() => {
+    if (!lessonVisible || !windowActive) stopListeningReplay();
+  }, [lessonVisible, windowActive]);
   const liveContactRevealed = qso.contactRevealed === true;
   const blindContact = !selectedLog && qso.hasContact && !liveContactRevealed;
   const contactVisible = Boolean(selectedLog || liveContactRevealed);
@@ -1256,7 +1309,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
       <header className="station-topbar">
         <div className="clock-group"><span>UTC <b>{utc}</b></span><i /><span>LOCAL <b>{local}</b></span></div>
         <div className="station-name"><Radio size={18} weight="fill" /> {save.callsign} · {t.station} · {t.money} {money}</div>
-        <div className="top-actions"><IconButton label={qsoCoachText(language).briefingTitle} onClick={openBriefing}><Question size={21} weight="bold" /></IconButton><IconButton label={t.back} data-action="back-home" onClick={(event) => requestExit("home", event.currentTarget)}><ArrowLeft size={21} /></IconButton><IconButton label={t.settings} onClick={onSettings}><GearSix size={21} /></IconButton></div>
+        <div className="top-actions">{!lessonPractice && listeningPanel}<IconButton label={qsoCoachText(language).briefingTitle} onClick={openBriefing}><Question size={21} weight="bold" /></IconButton><IconButton label={t.back} data-action="back-home" onClick={(event) => requestExit("home", event.currentTarget)}><ArrowLeft size={21} /></IconButton><IconButton label={t.settings} onClick={onSettings}><GearSix size={21} /></IconButton></div>
       </header>
       <div className="station-grid">
         <aside className="log-panel metal-panel">
@@ -1323,7 +1376,7 @@ function StationScreen({ language, keyType, save, onActivityRisk, onSaveUpdate, 
         completedResearchProjects={resultMeta?.completedResearchProjects ?? []}
         newRegion={resultMeta?.newRegion} newDistanceRecord={resultMeta?.newDistanceRecord}
         onSave={saveOrRestart} onNext={startNewQso} onLeave={(event) => requestExit("home", event.currentTarget)} onClose={() => saved && setResultDismissed(true)}
-      />}
+      >{listeningPanel}</QsoResultModal>}
       {exitRequest && <QsoLeaveConfirmModal
         language={language}
         reason={exitRequest.reason}
@@ -2691,6 +2744,7 @@ export function App() {
         language={language}
         activeAchievement={achievementQueue[0] ?? null}
         queueSize={achievementQueue.length}
+        suspended={settingsOpen || manualOpen}
         onDismiss={() => setAchievementQueue((current) => current.slice(1))}
       /></Suspense>
     {manualOpen && <Suspense fallback={null}><StationManualModal language={language} onClose={() => setManualOpen(false)} /></Suspense>}
